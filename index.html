@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Alef Bet — Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Paleta cabalística (Ramak / Pardes Rimonim) + Contigo Idiomas */
+    --bg: #fbfaf5;              /* Keter - blanco brillante con calidez */
+    --bg-2: #f3eeda;            /* Pergamino antiguo */
+    --ink: #1a1a3e;             /* Maljut profundo - texto */
+    --paper: #ffffff;           /* Keter puro */
+
+    /* Las 10 Sefirot principales */
+    --keter: #ffffff;           /* Corona - blanco */
+    --jojma: #1E3A8A;           /* Sabiduría - azul zafiro */
+    --bina: #0F766E;            /* Entendimiento - verde esmeralda */
+    --jesed: #3CB4F0;           /* Bondad - azul claro plateado (Contigo) */
+    --gevura: #B91C3C;          /* Rigor - rojo rubí */
+    --tiferet: #D97706;         /* Belleza - dorado/ámbar */
+    --netzaj: #15803D;          /* Victoria - verde profundo */
+    --hod: #C2410C;             /* Esplendor - naranja oscuro */
+    --yesod: #F0B400;           /* Fundamento - amarillo dorado (Contigo) */
+    --maljut: #1A1A6B;          /* Reino - azul real profundo (Contigo navy) */
+
+    /* Aliases */
+    --navy: var(--maljut);
+    --sky: var(--jesed);
+    --red: var(--gevura);
+    --gold: var(--tiferet);
+    --yellow: var(--yesod);
+    --green: var(--bina);
+
+    /* Aliases compatibilidad */
+    --teal: var(--jesed);
+    --teal-deep: var(--maljut);
+    --coral: var(--gevura);
+    --plum: var(--maljut);
+    --pink: var(--hod);
+    --muted: #6b7280;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    /* Las 4 Sefirot fundacionales como atmósfera de fondo */
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(30, 58, 138, 0.12) 0%, transparent 50%),  /* Jojmá - sabiduría */
+      radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.10) 0%, transparent 50%),  /* Tiferet - belleza */
+      radial-gradient(circle at 50% 90%, rgba(26, 26, 107, 0.08) 0%, transparent 55%),  /* Maljut - reino */
+      radial-gradient(circle at 20% 80%, rgba(15, 118, 110, 0.08) 0%, transparent 45%); /* Biná - entendimiento */
+  }
+
+  .app {
+    max-width: 520px;
+    margin: 0 auto;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    position: relative;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.25rem 1rem;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.1);
+  }
+
+  .logo {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .logo .heb {
+    font-size: 1.6rem;
+    margin-left: 0.3rem;
+    background: linear-gradient(135deg, var(--red) 0%, var(--yellow) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stats {
+    display: flex;
+    gap: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .stat-label {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.65rem;
+  }
+
+  .stat-value {
+    font-size: 1.1rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .stat-value.stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .stat-value.stars .star-icon {
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--coral) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 2px rgba(245, 158, 11, 0.3));
+  }
+
+  .stat-value.stars #score-num {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--coral) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Pulso del contador cuando recibe una estrella */
+  .stat-value.stars.pulse {
+    animation: starPulse 0.5s ease;
+  }
+
+  @keyframes starPulse {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+
+  /* Estrella volando desde el botón al contador */
+  .flying-star {
+    position: fixed;
+    font-size: 2.5rem;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 1000;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--coral) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(245, 158, 11, 0.6));
+    transition: all 0.7s cubic-bezier(0.4, 1.4, 0.6, 1);
+    will-change: transform, opacity;
+  }
+
+  .stat-value.streak {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--coral) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sound-btn {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0;
+    margin-left: 0.5rem;
+  }
+
+  .sound-btn:hover {
+    background: var(--paper);
+    transform: scale(1.1);
+  }
+
+  .sound-btn.muted {
+    opacity: 0.45;
+  }
+
+    .brand-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 0.6rem;
+    flex-shrink: 0;
+    gap: 2px;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: white;
+    padding: 4px;
+    box-shadow: 0 2px 8px rgba(26, 26, 107, 0.15), 0 1px 3px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .brand-text {
+    font-family: 'Fraunces', serif;
+    font-size: 0.52rem;
+    color: var(--muted);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .brand-text strong {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* PROGRESS BAR */
+  .progress-track {
+    height: 3px;
+    background: rgba(26, 26, 26, 0.08);
+    margin: 0.5rem 0 1rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--coral) 0%, var(--plum) 50%, var(--teal) 100%);
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+  }
+
+  /* QUIZ AREA */
+  .quiz {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0;
+  }
+
+  .question-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .letter-card {
+    width: 100%;
+    aspect-ratio: 1.2 / 1;
+    max-height: 240px;
+    background: var(--paper);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.6) inset,
+      0 10px 40px rgba(124, 58, 237, 0.12),
+      0 4px 16px rgba(236, 72, 153, 0.08);
+    border: 1px solid rgba(124, 58, 237, 0.08);
+  }
+
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 10px;
+    background:
+      radial-gradient(circle at top right, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at bottom left, rgba(6, 182, 164, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .letter-display {
+    font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 7rem;
+    line-height: 1;
+    color: var(--ink);
+    direction: rtl;
+    position: relative;
+    z-index: 1;
+  }
+
+  .letter-display-multi {
+    font-size: 4rem;
+    letter-spacing: 0.3rem;
+  }
+
+  .question-prompt {
+    font-family: 'JetBrains Mono', monospace;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  /* OPTIONS */
+  .options {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .option {
+    background: var(--paper);
+    border: 2px solid rgba(124, 58, 237, 0.15);
+    border-radius: 12px;
+    padding: 1rem 0.5rem;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    min-height: 56px;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.05);
+  }
+
+  .option:hover:not(:disabled):not(.correct):not(.wrong) {
+    border-color: var(--plum);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.18);
+  }
+
+  .option:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .option:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+
+  .option.correct {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--green) 100%);
+    border-color: var(--green);
+    color: white;
+    opacity: 1;
+    animation: pop 0.35s ease;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+  }
+
+  .option.wrong {
+    background: linear-gradient(135deg, var(--coral) 0%, var(--red) 100%);
+    border-color: var(--red);
+    color: white;
+    opacity: 1;
+    animation: shake 0.3s ease;
+    box-shadow: 0 6px 20px rgba(225, 29, 72, 0.3);
+  }
+
+  .option.reveal {
+    border-color: var(--green);
+    color: var(--green);
+    opacity: 1;
+    background: rgba(16, 185, 129, 0.08);
+  }
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  /* FEEDBACK */
+  .feedback {
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .feedback.show {
+    opacity: 1;
+  }
+
+  .feedback strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* CONTINUE BUTTON */
+  .next-btn {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--plum) 0%, var(--pink) 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+  }
+
+  .next-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .next-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.4);
+  }
+
+  /* MODE TOGGLE */
+  .mode-toggle {
+    display: flex;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 100px;
+    padding: 4px;
+    gap: 2px;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+  }
+
+  .mode-btn {
+    background: transparent;
+    border: none;
+    padding: 0.45rem 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 100px;
+    transition: all 0.25s ease;
+    font-weight: 600;
+  }
+
+  .mode-btn.active {
+    background: linear-gradient(135deg, var(--plum) 0%, var(--pink) 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+  }
+
+  /* STUDY SCREEN */
+  .study {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem 0 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .study-intro {
+    text-align: center;
+    padding: 1rem 0.5rem 1.5rem;
+  }
+
+  .study-intro h2 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 900;
+    font-size: 1.7rem;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--plum) 0%, var(--coral) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .study-intro p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 360px;
+    margin: 0 auto;
+    line-height: 1.4;
+  }
+
+  .study-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    padding: 0 0.25rem;
+  }
+
+  .study-cell {
+    background: var(--paper);
+    border: 1px solid rgba(124, 58, 237, 0.08);
+    border-radius: 12px;
+    padding: 0.75rem 0.6rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem;
+    align-items: center;
+    position: relative;
+    transition: all 0.25s ease;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.05);
+  }
+
+  .study-cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--accent, var(--teal));
+    border-radius: 12px 0 0 12px;
+  }
+
+  /* Acento rotativo por tarjeta (cycling colors) */
+  .study-cell:nth-child(6n+1) { --accent: var(--coral); }
+  .study-cell:nth-child(6n+2) { --accent: var(--plum); }
+  .study-cell:nth-child(6n+3) { --accent: var(--teal); }
+  .study-cell:nth-child(6n+4) { --accent: var(--gold); }
+  .study-cell:nth-child(6n+5) { --accent: var(--pink); }
+  .study-cell:nth-child(6n+6) { --accent: var(--green); }
+
+  .study-cell:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.12);
+    border-color: var(--accent, var(--teal));
+  }
+
+  .study-letter {
+    font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--accent, var(--ink));
+    direction: rtl;
+    width: 2.4rem;
+    text-align: center;
+  }
+
+  .study-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .study-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .study-sound {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+
+  .study-order {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--accent, var(--gold));
+    font-weight: 700;
+    opacity: 0.6;
+  }
+
+  .study-actions {
+    padding: 0.75rem 0.25rem 0.25rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .quiz-setup {
+    margin-top: 1.5rem;
+    padding: 1rem 0.25rem 0;
+    text-align: center;
+  }
+
+  .quiz-setup-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  .study-mode-toggle {
+    display: inline-flex;
+  }
+
+  .study-actions .primary-btn {
+    flex: 1;
+    padding: 1.1rem;
+    background: linear-gradient(135deg, var(--plum) 0%, var(--pink) 50%, var(--coral) 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+  }
+
+  .study-actions .primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(124, 58, 237, 0.4);
+  }
+
+  .reading-note {
+    background: linear-gradient(135deg, rgba(6, 182, 164, 0.1) 0%, rgba(124, 58, 237, 0.08) 100%);
+    border-left: 4px solid var(--teal);
+    padding: 0.85rem 1rem;
+    margin: 0 0.25rem 1rem;
+    border-radius: 0 12px 12px 0;
+    font-family: 'Fraunces', serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .reading-note strong {
+    color: var(--teal-deep);
+    font-weight: 700;
+  }
+
+  .reading-arrow {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--coral);
+    font-weight: 700;
+  }
+
+  /* MENU BUTTON (during quiz) */
+  .menu-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    padding: 0.3rem 0.5rem;
+    margin-right: -0.5rem;
+  }
+
+  .menu-btn:hover { color: var(--ink); }
+
+  /* COMPLETION SCREEN */
+  .complete {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+  }
+
+  .complete-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 900;
+    font-size: 2.4rem;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--plum) 0%, var(--coral) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .complete-stats {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .complete-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .complete-stat-value {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .complete-stat:nth-child(1) .complete-stat-value { color: var(--coral); }
+  .complete-stat:nth-child(2) .complete-stat-value { color: var(--plum); }
+  .complete-stat:nth-child(3) .complete-stat-value { color: var(--gold); }
+
+  .stars-big {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .star-icon-big {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--coral) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.4));
+    animation: starBreathe 2s ease-in-out infinite;
+  }
+
+  @keyframes starBreathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.1); }
+  }
+
+  .complete-stat:nth-child(1) .complete-stat-value,
+  .complete-stat:nth-child(1) .stars-big #final-score-num {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--coral) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .complete-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    font-weight: 600;
+  }
+
+  .complete-msg {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 320px;
+    font-style: italic;
+  }
+
+  .complete-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+    max-width: 320px;
+    align-items: center;
+  }
+
+  .share-btn {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--plum) 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    box-shadow: 0 8px 24px rgba(6, 182, 164, 0.3);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .share-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(6, 182, 164, 0.4);
+  }
+
+  .share-btn:active {
+    transform: translateY(0);
+  }
+
+  .share-icon {
+    font-size: 1.1rem;
+    -webkit-text-fill-color: initial;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+  }
+
+  .share-feedback {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--teal-deep);
+    background: rgba(6, 182, 164, 0.12);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+
+  .share-feedback.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .restart-btn {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: transparent;
+    color: var(--plum);
+    border: 2px solid rgba(124, 58, 237, 0.3);
+    border-radius: 14px;
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.25s ease;
+  }
+
+  .restart-btn:hover {
+    background: var(--plum);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .set-toggle-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .set-toggle {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 100px;
+    padding: 4px;
+    gap: 2px;
+    border: 1px solid rgba(124, 58, 237, 0.12);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+  }
+
+  .set-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-family: 'Fraunces', serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 100px;
+    transition: all 0.25s ease;
+    font-weight: 600;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .set-btn.active {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--plum) 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(6, 182, 164, 0.3);
+  }
+
+  .finals-section {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed rgba(124, 58, 237, 0.2);
+  }
+
+  .finals-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 0.9rem;
+    gap: 0.2rem;
+  }
+
+  .finals-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--coral) 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .finals-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .vowels-section {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed rgba(124, 58, 237, 0.2);
+  }
+
+  .vowels-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--plum) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .vowels-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    padding: 0 0.25rem;
+  }
+
+  .vowel-cell {
+    background: var(--paper);
+    border: 1px solid rgba(124, 58, 237, 0.08);
+    border-radius: 12px;
+    padding: 0.85rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    position: relative;
+    transition: all 0.25s ease;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.05);
+    text-align: center;
+  }
+
+  .vowel-cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--accent, var(--teal));
+  }
+
+  /* Acento rotativo por tarjeta de vocal */
+  .vowel-cell:nth-child(8n+1) { --accent: var(--coral); }
+  .vowel-cell:nth-child(8n+2) { --accent: var(--plum); }
+  .vowel-cell:nth-child(8n+3) { --accent: var(--teal); }
+  .vowel-cell:nth-child(8n+4) { --accent: var(--gold); }
+  .vowel-cell:nth-child(8n+5) { --accent: var(--pink); }
+  .vowel-cell:nth-child(8n+6) { --accent: var(--green); }
+  .vowel-cell:nth-child(8n+7) { --accent: var(--plum); }
+  .vowel-cell:nth-child(8n+8) { --accent: var(--coral); }
+
+  .vowel-cell:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.12);
+    border-color: var(--accent, var(--teal));
+  }
+
+  .vowel-forms {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    direction: rtl;
+  }
+
+  .vowel-form {
+    font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .vowel-divider {
+    color: var(--muted);
+    font-size: 1rem;
+    opacity: 0.4;
+  }
+
+  .vowel-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .vowel-sound {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent, var(--teal));
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .vowel-note {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.7rem;
+    color: var(--muted);
+    line-height: 1.25;
+  }
+
+  
+  .brand-footer {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    opacity: 0.85;
+  }
+
+  .brand-footer-line {
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .brand-footer-line strong {
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brand-footer-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+  }
+
+  /* HIDE */
+  .hidden { display: none !important; }
+
+  /* MOBILE */
+  @media (max-height: 700px) {
+    .letter-display { font-size: 5.5rem; }
+    .letter-display-multi { font-size: 3.2rem; }
+    .letter-card { max-height: 180px; }
+    .quiz { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">
+      Alef Bet<span class="heb">אב</span>
+    </div>
+    <div class="stats" id="stats-area">
+      <div class="stat">
+        <span class="stat-label">Estrellas</span>
+        <span class="stat-value stars" id="score">
+          <span class="star-icon">✡</span><span id="score-num">0</span>
+        </span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Racha</span>
+        <span class="stat-value streak" id="streak">0</span>
+      </div>
+      <button class="sound-btn" id="sound-btn" aria-label="Activar/desactivar sonido">
+        <span id="sound-icon">🔊</span>
+      </button>
+    </div>
+    <button class="menu-btn hidden" id="menu-btn">← Menú</button>
+    <div class="brand-block" aria-label="Contigo Idiomas">
+      <div class="brand-logo">
+        <img src="data:image/png;base64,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" alt="Contigo Idiomas">
+      </div>
+      <div class="brand-text">By <strong>Contigo Idiomas</strong></div>
+    </div>
+  </div>
+
+  <div class="progress-track" id="progress-track">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <!-- MODE TOGGLE (solo visible durante el quiz) -->
+  <div id="mode-toggle-wrap" class="hidden" style="display:flex;justify-content:center;margin-bottom:0.5rem;">
+    <div class="mode-toggle">
+      <button class="mode-btn active" data-mode="name">Nombre</button>
+      <button class="mode-btn" data-mode="sound">Sonido</button>
+      <button class="mode-btn" data-mode="mixed">Mixto</button>
+    </div>
+  </div>
+
+  <!-- STUDY SCREEN -->
+  <div class="study" id="study-screen">
+    <div class="study-intro">
+      <h2>Estudia el Alef-Bet</h2>
+      <p>Las 22 letras hebreas. Repásalas con calma antes del quiz.</p>
+    </div>
+
+    <div class="reading-note">
+      <strong>Cómo se lee:</strong> el hebreo va de derecha <span class="reading-arrow">←</span> a izquierda. La primera letra de una palabra está a la derecha.
+    </div>
+
+    <div class="set-toggle-wrap">
+      <div class="set-toggle">
+        <button class="set-btn active" data-set="22">22 letras</button>
+        <button class="set-btn" data-set="27">+ Finales</button>
+        <button class="set-btn" data-set="vowels">Vocales</button>
+      </div>
+    </div>
+
+    <div class="study-grid" id="study-grid"></div>
+
+    <div class="finals-section hidden" id="finals-section">
+      <div class="finals-header">
+        <span class="finals-title">Letras finales · Sofit</span>
+        <span class="finals-subtitle">Solo se usan al final de palabra</span>
+      </div>
+      <div class="study-grid" id="study-grid-finals"></div>
+    </div>
+
+    <div class="vowels-section hidden" id="vowels-section">
+      <div class="finals-header">
+        <span class="vowels-title">Vocales · Niqud</span>
+        <span class="finals-subtitle">Van debajo, encima o al lado de las letras</span>
+      </div>
+      <div class="vowels-grid" id="vowels-grid"></div>
+    </div>
+
+    <div class="quiz-setup">
+      <div class="quiz-setup-label">¿Sobre qué quieres que te pregunte?</div>
+      <div class="mode-toggle study-mode-toggle">
+        <button class="mode-btn active" data-mode="name">Nombre</button>
+        <button class="mode-btn" data-mode="sound">Sonido</button>
+        <button class="mode-btn" data-mode="mixed">Mixto</button>
+      </div>
+    </div>
+
+    <div class="study-actions">
+      <button class="primary-btn" id="start-quiz-btn">Empezar quiz →</button>
+    </div>
+
+    <div class="brand-footer">
+      <div class="brand-footer-line">
+        <span>by</span>
+        <strong>Contigo Idiomas</strong>
+      </div>
+      <div class="brand-footer-year">© 2026</div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="quiz hidden" id="quiz-screen">
+    <div class="question-label" id="q-counter">Pregunta 1 de 22</div>
+
+    <div class="letter-card">
+      <div class="letter-display" id="letter">א</div>
+    </div>
+
+    <div class="question-prompt" id="prompt">¿Cómo se llama?</div>
+
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="next-btn" id="next-btn">Siguiente →</button>
+  </div>
+
+  <!-- COMPLETION SCREEN -->
+  <div class="complete hidden" id="complete-screen">
+    <div class="complete-title" id="complete-title">¡Kol haKavod!</div>
+    <div class="complete-stats">
+      <div class="complete-stat">
+        <span class="complete-stat-value stars-big" id="final-score">
+          <span class="star-icon-big">✡</span><span id="final-score-num">0</span>
+        </span>
+        <span class="complete-stat-label" id="final-total-label">De 22</span>
+      </div>
+      <div class="complete-stat">
+        <span class="complete-stat-value" id="final-pct">0%</span>
+        <span class="complete-stat-label">Precisión</span>
+      </div>
+      <div class="complete-stat">
+        <span class="complete-stat-value" id="final-streak">0</span>
+        <span class="complete-stat-label">Mejor racha</span>
+      </div>
+    </div>
+    <div class="complete-msg" id="complete-msg">Has terminado una ronda.</div>
+    <div class="complete-actions">
+      <button class="share-btn" id="share-btn">
+        <span class="share-icon">📤</span>
+        <span>Compartir logro</span>
+      </button>
+      <button class="restart-btn" id="restart-btn">Otra ronda</button>
+    </div>
+    <div class="share-feedback" id="share-feedback"></div>
+  </div>
+
+</div>
+
+<script>
+  // Las 22 letras base
+  const BASE_LETTERS = [
+    { letter: 'א', name: 'Alef',       sound: 'silenciosa' },
+    { letter: 'ב', name: 'Bet',        sound: 'B / V' },
+    { letter: 'ג', name: 'Gimmel',     sound: 'G' },
+    { letter: 'ד', name: 'Dalet',      sound: 'D' },
+    { letter: 'ה', name: 'He',         sound: 'H (como un soplo)' },
+    { letter: 'ו', name: 'Vav',        sound: 'V (o soporte de O / U)' },
+    { letter: 'ז', name: 'Zain',       sound: 'Z' },
+    { letter: 'ח', name: 'Jet',        sound: 'J' },
+    { letter: 'ט', name: 'Tet',        sound: 'T' },
+    { letter: 'י', name: 'Yud',        sound: 'Y / LL (o soporte de i)' },
+    { letter: 'כ', name: 'Jaf',        sound: 'J / K' },
+    { letter: 'ל', name: 'Lamed',      sound: 'L' },
+    { letter: 'מ', name: 'Mem',        sound: 'M' },
+    { letter: 'נ', name: 'Nun',        sound: 'N' },
+    { letter: 'ס', name: 'Samej',      sound: 'S' },
+    { letter: 'ע', name: 'Ayin',       sound: 'gutural / soporte de vocal' },
+    { letter: 'פ', name: 'Pe / Fe',    sound: 'F / P' },
+    { letter: 'צ', name: 'Tsade',      sound: 'TS' },
+    { letter: 'ק', name: 'Kuf',        sound: 'K' },
+    { letter: 'ר', name: 'Resh',       sound: 'R' },
+    { letter: 'ש', name: 'Shin / Sin', sound: 'SH / S' },
+    { letter: 'ת', name: 'Tav',        sound: 'T' }
+  ];
+
+  // Las 5 letras finales (Sofit) — solo aparecen al final de palabra
+  const FINAL_LETTERS = [
+    { letter: 'ך', name: 'Jaf Sofit',   sound: 'J / K (final)',  final: true },
+    { letter: 'ם', name: 'Mem Sofit',   sound: 'M (final)',      final: true },
+    { letter: 'ן', name: 'Nun Sofit',   sound: 'N (final)',      final: true },
+    { letter: 'ף', name: 'Pe Sofit',    sound: 'F / P (final)',  final: true },
+    { letter: 'ץ', name: 'Tsade Sofit', sound: 'TS (final)',     final: true }
+  ];
+
+  // Las vocales (niqud) — algunas tienen variantes que se muestran juntas
+  // Se renderizan sobre la letra Bet (ב) como portadora visual
+  const VOWELS = [
+    {
+      name: 'Pataj',
+      sound: 'A',
+      forms: ['בַ'],
+      note: 'Raya horizontal debajo'
+    },
+    {
+      name: 'Qamats',
+      sound: 'A (a veces O)',
+      forms: ['בָ'],
+      note: 'T invertida debajo'
+    },
+    {
+      name: 'Segol',
+      sound: 'E',
+      forms: ['בֶ'],
+      note: 'Tres puntos en triángulo'
+    },
+    {
+      name: 'Tsere',
+      sound: 'E',
+      forms: ['בֵ'],
+      note: 'Dos puntos horizontales'
+    },
+    {
+      name: 'Jirik',
+      sound: 'I',
+      forms: ['בִ', 'בִי'],
+      note: 'Un punto debajo (o seguido de Yud)'
+    },
+    {
+      name: 'Jolam',
+      sound: 'O',
+      forms: ['בֹ', 'בוֹ'],
+      note: 'Punto arriba (o sobre Vav)'
+    },
+    {
+      name: 'Shuruk · Kubuts',
+      sound: 'U',
+      forms: ['בוּ', 'בֻ'],
+      note: 'Vav con punto, o tres puntos diagonales'
+    },
+    {
+      name: 'Sheva',
+      sound: 'E muda',
+      forms: ['בְ'],
+      note: 'Dos puntos verticales'
+    }
+  ];
+
+  // Set activo (cambia según el toggle)
+  let LETTERS = [...BASE_LETTERS];
+  let activeSet = '22';
+
+  // Estado
+  let state = {
+    mode: 'name',       // 'name' | 'sound' | 'mixed'
+    queue: [],
+    current: null,
+    questionNum: 0,
+    score: 0,
+    streak: 0,
+    bestStreak: 0,
+    answered: false
+  };
+
+  // Utilidades
+  const shuffle = arr => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  const sample = (arr, n, exclude) => {
+    return shuffle(arr.filter(x => x.letter !== exclude.letter)).slice(0, n);
+  };
+
+  // ========== SISTEMA DE AUDIO ==========
+  // Genera sonidos con Web Audio API (sin archivos externos)
+  let audioCtx = null;
+  let audioEnabled = true;
+
+  function getAudioCtx() {
+    if (!audioCtx) {
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch (e) {
+        audioEnabled = false;
+      }
+    }
+    // Algunos navegadores móviles suspenden el contexto hasta interacción
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  // Sonido de estela de estrella: arpegio brillante ascendente
+  function playStarSound() {
+    if (!audioEnabled) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    // Notas en escala pentatónica mayor (siempre suenan agradables juntas)
+    // C6, E6, G6, B6, D7 — sube como una estrella fugaz
+    const notes = [1046.50, 1318.51, 1567.98, 1975.53, 2349.32];
+
+    notes.forEach((freq, i) => {
+      const startTime = now + i * 0.06;
+
+      // Oscilador principal (tono puro)
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+
+      // Oscilador secundario para dar brillo (octava arriba, suave)
+      const osc2 = ctx.createOscillator();
+      osc2.type = 'triangle';
+      osc2.frequency.value = freq * 2;
+
+      // Envelope (ataque rápido, decaimiento suave)
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0, startTime);
+      gain.gain.linearRampToValueAtTime(0.18, startTime + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+
+      const gain2 = ctx.createGain();
+      gain2.gain.setValueAtTime(0, startTime);
+      gain2.gain.linearRampToValueAtTime(0.05, startTime + 0.01);
+      gain2.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+
+      osc.connect(gain).connect(ctx.destination);
+      osc2.connect(gain2).connect(ctx.destination);
+
+      osc.start(startTime);
+      osc2.start(startTime);
+      osc.stop(startTime + 0.4);
+      osc2.stop(startTime + 0.4);
+    });
+  }
+
+  // Sonido sutil para respuesta incorrecta (un tono bajo y corto)
+  function playWrongSound() {
+    if (!audioEnabled) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.exponentialRampToValueAtTime(120, now + 0.2);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(0.12, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.3);
+  }
+
+  // Sonido de completado: arpegio largo y triunfal
+  function playCompleteSound() {
+    if (!audioEnabled) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    // Acorde mayor ascendente: C, E, G, C (octava arriba)
+    const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
+
+    notes.forEach((freq, i) => {
+      const startTime = now + i * 0.08;
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0, startTime);
+      gain.gain.linearRampToValueAtTime(0.15, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.8);
+
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.9);
+    });
+  }
+
+  // Elementos DOM
+  const $ = id => document.getElementById(id);
+  const letterEl = $('letter');
+  const optionsEl = $('options');
+  const promptEl = $('prompt');
+  const feedbackEl = $('feedback');
+  const nextBtn = $('next-btn');
+  const scoreEl = $('score-num');
+  const scoreContainer = $('score');
+  const streakEl = $('streak');
+  const progressEl = $('progress');
+  const counterEl = $('q-counter');
+  const quizScreen = $('quiz-screen');
+  const studyScreen = $('study-screen');
+  const completeScreen = $('complete-screen');
+  const statsArea = $('stats-area');
+  const menuBtn = $('menu-btn');
+  const progressTrack = $('progress-track');
+  const modeToggleWrap = $('mode-toggle-wrap');
+
+  // Lanzar una estrella desde el botón correcto hacia el contador
+  function flyStar(fromEl) {
+    if (!fromEl || !scoreContainer) return;
+    const fromRect = fromEl.getBoundingClientRect();
+    const toRect = scoreContainer.getBoundingClientRect();
+
+    const star = document.createElement('div');
+    star.className = 'flying-star';
+    star.textContent = '✡';
+    star.style.left = (fromRect.left + fromRect.width / 2 - 20) + 'px';
+    star.style.top = (fromRect.top + fromRect.height / 2 - 20) + 'px';
+    document.body.appendChild(star);
+
+    // Forzar reflow para que la transición aplique
+    star.getBoundingClientRect();
+
+    // Animar hacia el contador de estrellas
+    const dx = (toRect.left + toRect.width / 2) - (fromRect.left + fromRect.width / 2);
+    const dy = (toRect.top + toRect.height / 2) - (fromRect.top + fromRect.height / 2);
+
+    star.style.transform = `translate(${dx}px, ${dy}px) scale(0.4) rotate(360deg)`;
+    star.style.opacity = '0';
+
+    // Cuando llega: pulso del contador y eliminar la estrella
+    setTimeout(() => {
+      scoreContainer.classList.add('pulse');
+      setTimeout(() => scoreContainer.classList.remove('pulse'), 500);
+      star.remove();
+    }, 600);
+  }
+
+  // Renderizar la pantalla de estudio
+  function renderStudy() {
+    // Cuadrícula principal (22 letras base)
+    const grid = $('study-grid');
+    grid.innerHTML = '';
+    BASE_LETTERS.forEach((l, i) => {
+      const cell = document.createElement('div');
+      cell.className = 'study-cell';
+      cell.innerHTML = `
+        <div class="study-letter">${l.letter}</div>
+        <div class="study-info">
+          <div class="study-name">${l.name}</div>
+          <div class="study-sound">${l.sound}</div>
+        </div>
+        <div class="study-order">${i + 1}</div>
+      `;
+      grid.appendChild(cell);
+    });
+
+    // Cuadrícula de finales (5 letras sofit)
+    const gridFinals = $('study-grid-finals');
+    gridFinals.innerHTML = '';
+    FINAL_LETTERS.forEach((l, i) => {
+      const cell = document.createElement('div');
+      cell.className = 'study-cell';
+      cell.innerHTML = `
+        <div class="study-letter">${l.letter}</div>
+        <div class="study-info">
+          <div class="study-name">${l.name}</div>
+          <div class="study-sound">${l.sound}</div>
+        </div>
+        <div class="study-order">${23 + i}</div>
+      `;
+      gridFinals.appendChild(cell);
+    });
+
+    // Cuadrícula de vocales (8 niqud)
+    const gridVowels = $('vowels-grid');
+    gridVowels.innerHTML = '';
+    VOWELS.forEach(v => {
+      const cell = document.createElement('div');
+      cell.className = 'vowel-cell';
+      // Si hay varias formas, mostrarlas separadas por un divisor sutil
+      const formsHtml = v.forms
+        .map(f => `<span class="vowel-form">${f}</span>`)
+        .join('<span class="vowel-divider">·</span>');
+      cell.innerHTML = `
+        <div class="vowel-forms">${formsHtml}</div>
+        <div class="vowel-name">${v.name}</div>
+        <div class="vowel-sound">= ${v.sound}</div>
+        <div class="vowel-note">${v.note}</div>
+      `;
+      gridVowels.appendChild(cell);
+    });
+  }
+
+  // Cambiar entre conjuntos: 22 letras / 27 (con finales) / vocales
+  function setLetterSet(setSize) {
+    activeSet = setSize;
+    const grid = $('study-grid');
+    const finalsSection = $('finals-section');
+    const vowelsSection = $('vowels-section');
+    const quizSetup = document.querySelector('.quiz-setup');
+    const quizSetupLabel = document.querySelector('.quiz-setup-label');
+    const startBtn = $('start-quiz-btn');
+
+    // En cualquier modo: el botón de empezar quiz siempre disponible
+    if (quizSetup) quizSetup.classList.remove('hidden');
+    if (startBtn) startBtn.classList.remove('hidden');
+
+    if (setSize === 'vowels') {
+      // Modo vocales: solo mostrar vocales
+      grid.classList.add('hidden');
+      finalsSection.classList.add('hidden');
+      vowelsSection.classList.remove('hidden');
+      if (quizSetupLabel) quizSetupLabel.textContent = '¿Sobre qué quieres que te pregunte de las vocales?';
+      startBtn.textContent = 'Empezar quiz de vocales →';
+      // Scroll a vocales
+      setTimeout(() => {
+        vowelsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    } else if (setSize === '27') {
+      grid.classList.remove('hidden');
+      finalsSection.classList.remove('hidden');
+      vowelsSection.classList.add('hidden');
+      if (quizSetupLabel) quizSetupLabel.textContent = '¿Sobre qué quieres que te pregunte?';
+      startBtn.textContent = 'Empezar quiz (27 letras) →';
+      // Scroll a la sección de finales que acaba de aparecer
+      setTimeout(() => {
+        finalsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    } else {
+      grid.classList.remove('hidden');
+      finalsSection.classList.add('hidden');
+      vowelsSection.classList.add('hidden');
+      if (quizSetupLabel) quizSetupLabel.textContent = '¿Sobre qué quieres que te pregunte?';
+      startBtn.textContent = 'Empezar quiz (22 letras) →';
+      // Scroll al inicio (las 22 letras)
+      const studyScreenEl = $('study-screen');
+      if (studyScreenEl) studyScreenEl.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  // Mostrar pantalla de estudio
+  function showStudy() {
+    studyScreen.classList.remove('hidden');
+    quizScreen.classList.add('hidden');
+    completeScreen.classList.add('hidden');
+    statsArea.classList.add('hidden');
+    menuBtn.classList.add('hidden');
+    progressTrack.classList.add('hidden');
+    modeToggleWrap.classList.add('hidden');
+  }
+
+  // Mostrar pantalla de quiz
+  function showQuiz() {
+    studyScreen.classList.add('hidden');
+    quizScreen.classList.remove('hidden');
+    completeScreen.classList.add('hidden');
+    statsArea.classList.remove('hidden');
+    menuBtn.classList.remove('hidden');
+    progressTrack.classList.remove('hidden');
+    modeToggleWrap.classList.remove('hidden');
+  }
+
+  // Mostrar pantalla de completado
+  function showComplete() {
+    studyScreen.classList.add('hidden');
+    quizScreen.classList.add('hidden');
+    completeScreen.classList.remove('hidden');
+    statsArea.classList.add('hidden');
+    menuBtn.classList.remove('hidden');
+    progressTrack.classList.add('hidden');
+    modeToggleWrap.classList.add('hidden');
+  }
+
+  // Construir el pool de items para el quiz según el set activo
+  function buildQuizPool() {
+    if (activeSet === 'vowels') {
+      // Para vocales: el "letter" muestra todas las formas; usamos Bet como portadora
+      return VOWELS.map(v => ({
+        letter: v.forms.join(' · '),
+        displaySize: v.forms.length > 1 ? 'multi' : 'single',
+        name: v.name,
+        sound: v.sound,
+        kind: 'vowel'
+      }));
+    } else if (activeSet === '27') {
+      return [...BASE_LETTERS, ...FINAL_LETTERS].map(l => ({ ...l, kind: 'letter' }));
+    } else {
+      return BASE_LETTERS.map(l => ({ ...l, kind: 'letter' }));
+    }
+  }
+
+  // Iniciar juego
+  function startGame() {
+    state.pool = buildQuizPool();
+    state.queue = shuffle(state.pool);
+    state.questionNum = 0;
+    state.score = 0;
+    state.streak = 0;
+    state.bestStreak = 0;
+    scoreEl.textContent = 0;
+    streakEl.textContent = 0;
+    showQuiz();
+    nextQuestion();
+  }
+
+  // Siguiente pregunta
+  function nextQuestion() {
+    if (state.questionNum >= state.pool.length) {
+      finishGame();
+      return;
+    }
+
+    state.current = state.queue[state.questionNum];
+    state.questionNum++;
+    state.answered = false;
+
+    // Modo de pregunta
+    let askMode = state.mode;
+    if (askMode === 'mixed') {
+      askMode = Math.random() < 0.5 ? 'name' : 'sound';
+    }
+
+    // Mostrar la letra/vocal
+    letterEl.textContent = state.current.letter;
+    // Si es una vocal con múltiples formas, reducir tamaño para que entren
+    if (state.current.kind === 'vowel' && state.current.displaySize === 'multi') {
+      letterEl.classList.add('letter-display-multi');
+    } else {
+      letterEl.classList.remove('letter-display-multi');
+    }
+
+    counterEl.textContent = `Pregunta ${state.questionNum} de ${state.pool.length}`;
+    progressEl.style.width = `${(state.questionNum / state.pool.length) * 100}%`;
+
+    // Prompt según tipo de item
+    const correct = askMode === 'name' ? state.current.name : state.current.sound;
+    if (state.current.kind === 'vowel') {
+      promptEl.textContent = askMode === 'name' ? '¿Cómo se llama esta vocal?' : '¿Qué sonido tiene?';
+    } else {
+      promptEl.textContent = askMode === 'name' ? '¿Cómo se llama?' : '¿Cómo se pronuncia?';
+    }
+
+    // Distractores SOLO del mismo pool (vocales con vocales, letras con letras)
+    const distractorPool = state.pool.filter(x => x.letter !== state.current.letter);
+    const shuffledDistractors = shuffle(distractorPool).slice(0, 3);
+    const distractors = shuffledDistractors.map(l => askMode === 'name' ? l.name : l.sound);
+
+    // Evitar duplicados (varias letras tienen 'T', varias vocales suenan 'E', etc.)
+    const seen = new Set([correct]);
+    const cleanDistractors = [];
+    for (const d of distractors) {
+      if (!seen.has(d)) {
+        cleanDistractors.push(d);
+        seen.add(d);
+      }
+    }
+    // Rellenar si faltan
+    let attempts = 0;
+    while (cleanDistractors.length < 3 && attempts < 30) {
+      attempts++;
+      const candidate = state.pool[Math.floor(Math.random() * state.pool.length)];
+      const val = askMode === 'name' ? candidate.name : candidate.sound;
+      if (!seen.has(val)) {
+        cleanDistractors.push(val);
+        seen.add(val);
+      }
+    }
+
+    const allOpts = shuffle([correct, ...cleanDistractors]);
+
+    optionsEl.innerHTML = '';
+    allOpts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => answer(btn, opt, correct));
+      optionsEl.appendChild(btn);
+    });
+
+    feedbackEl.classList.remove('show');
+    feedbackEl.innerHTML = '';
+    nextBtn.classList.remove('show');
+  }
+
+  // Responder
+  function answer(btn, chosen, correct) {
+    if (state.answered) return;
+    state.answered = true;
+
+    const allBtns = optionsEl.querySelectorAll('.option');
+    allBtns.forEach(b => b.disabled = true);
+
+    if (chosen === correct) {
+      btn.classList.add('correct');
+      state.score++;
+      state.streak++;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      // Sonido de estela de estrella
+      playStarSound();
+      // Lanzar estrella de David desde el botón al contador
+      flyStar(btn);
+      // Actualizar el número después de que llegue la estrella
+      setTimeout(() => {
+        scoreEl.textContent = state.score;
+      }, 600);
+      streakEl.textContent = state.streak;
+      feedbackEl.innerHTML = `<strong>${state.current.letter}</strong> · ${state.current.name} · suena ${state.current.sound}`;
+    } else {
+      btn.classList.add('wrong');
+      playWrongSound();
+      state.streak = 0;
+      streakEl.textContent = 0;
+      // Mostrar la correcta
+      allBtns.forEach(b => {
+        if (b.textContent === correct) b.classList.add('reveal');
+      });
+      feedbackEl.innerHTML = `Correcta: <strong>${correct}</strong> · <strong>${state.current.letter}</strong> es <strong>${state.current.name}</strong>, suena ${state.current.sound}`;
+    }
+
+    feedbackEl.classList.add('show');
+    nextBtn.classList.add('show');
+  }
+
+  // Terminar juego
+  function finishGame() {
+    showComplete();
+    playCompleteSound();
+
+    const total = state.pool.length;
+    $('final-score-num').textContent = state.score;
+    $('final-pct').textContent = Math.round((state.score / total) * 100) + '%';
+    $('final-streak').textContent = state.bestStreak;
+    $('final-total-label').textContent = `De ${total}`;
+
+    // Adaptar el botón de compartir según el set
+    const shareLabel = document.querySelector('#share-btn span:last-child');
+    if (shareLabel) {
+      if (activeSet === 'vowels') {
+        shareLabel.textContent = 'Compartir logro de Vocales';
+      } else if (activeSet === '27') {
+        shareLabel.textContent = 'Compartir logro de Letras +Finales';
+      } else {
+        shareLabel.textContent = 'Compartir logro de Letras';
+      }
+    }
+
+    const pct = state.score / total;
+    const noun = activeSet === 'vowels' ? 'vocales' : 'letras';
+    let msg, title;
+    if (pct === 1) {
+      title = '¡Mazel Tov!';
+      msg = `Perfecto. Dominas las ${total} ${noun}.`;
+    } else if (pct >= 0.85) {
+      title = '¡Kol haKavod!';
+      msg = `Excelente. Casi todas las ${noun} están claras.`;
+    } else if (pct >= 0.6) {
+      title = 'Bien hecho';
+      msg = 'Vas por buen camino. Una ronda más afinará lo que falta.';
+    } else {
+      title = 'Sigue practicando';
+      msg = `${noun.charAt(0).toUpperCase() + noun.slice(1)} requieren repetición. Cada ronda lo fija más.`;
+    }
+    $('complete-title').textContent = title;
+    $('complete-msg').textContent = msg;
+  }
+
+  // Compartir logro en redes sociales
+  async function shareAchievement() {
+    const total = state.pool.length;
+    const pct = Math.round((state.score / total) * 100);
+    // Una estrella por cada acierto, en filas de 10 para mejor lectura
+    const starsArray = Array(state.score).fill('✡');
+    const starRows = [];
+    for (let i = 0; i < starsArray.length; i += 10) {
+      starRows.push(starsArray.slice(i, i + 10).join(''));
+    }
+    const stars = starRows.join('\n');
+    const setName = activeSet === 'vowels' ? 'vocales hebreas'
+                  : activeSet === '27' ? 'letras hebreas (con finales)'
+                  : 'letras hebreas';
+
+    // Texto del logro
+    const text = `¡Acabo de conseguir ${state.score} de ${total} ${setName}!\n` +
+                 `${stars}\n` +
+                 `🎯 Precisión: ${pct}%\n` +
+                 `🔥 Mejor racha: ${state.bestStreak}\n\n` +
+                 `Estoy aprendiendo el Alef-Bet 📖✡`;
+
+    const shareData = {
+      title: 'Alef Bet — Mi logro',
+      text: text
+    };
+
+    const feedback = $('share-feedback');
+
+    try {
+      // Web Share API nativa (abre WhatsApp, Instagram, etc en el celular)
+      if (navigator.share) {
+        await navigator.share(shareData);
+        showShareFeedback('¡Compartido!');
+      } else {
+        // Fallback para desktop: copiar al portapapeles
+        await navigator.clipboard.writeText(text);
+        showShareFeedback('Copiado al portapapeles ✓');
+      }
+    } catch (err) {
+      // Usuario canceló o falló — no mostrar error si solo canceló
+      if (err.name !== 'AbortError') {
+        // Intento final: copiar al portapapeles
+        try {
+          await navigator.clipboard.writeText(text);
+          showShareFeedback('Copiado al portapapeles ✓');
+        } catch (e) {
+          showShareFeedback('No se pudo compartir');
+        }
+      }
+    }
+  }
+
+  function showShareFeedback(msg) {
+    const feedback = $('share-feedback');
+    if (!feedback) return;
+    feedback.textContent = msg;
+    feedback.classList.add('show');
+    setTimeout(() => feedback.classList.remove('show'), 2500);
+  }
+
+  // Eventos
+  nextBtn.addEventListener('click', nextQuestion);
+  $('restart-btn').addEventListener('click', startGame);
+  $('start-quiz-btn').addEventListener('click', startGame);
+  $('share-btn').addEventListener('click', shareAchievement);
+  menuBtn.addEventListener('click', () => {
+    if (confirm('¿Volver al menú? Se perderá el progreso de esta ronda.')) {
+      showStudy();
+    }
+  });
+
+  // Toggle de modo (sincroniza los dos sets de botones)
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode;
+      state.mode = mode;
+      // Actualizar TODOS los botones del mismo modo
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      // Si estamos en medio del quiz, reiniciar; si no, solo cambiar el modo
+      if (!quizScreen.classList.contains('hidden')) {
+        startGame();
+      }
+    });
+  });
+
+  // Toggle de conjunto de letras (22 / 27)
+  document.querySelectorAll('.set-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.set-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      setLetterSet(btn.dataset.set);
+    });
+  });
+
+  // Toggle de sonido
+  const soundBtn = $('sound-btn');
+  const soundIcon = $('sound-icon');
+  if (soundBtn) {
+    soundBtn.addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      soundIcon.textContent = audioEnabled ? '🔊' : '🔇';
+      soundBtn.classList.toggle('muted', !audioEnabled);
+      // Si activa el sonido, reproducir uno suave para confirmar
+      if (audioEnabled) {
+        playStarSound();
+      }
+    });
+  }
+
+  // Iniciar en pantalla de estudio
+  renderStudy();
+  showStudy();
+
+</script>
+
+</body>
+</html>
